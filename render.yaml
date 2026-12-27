@@ -1,0 +1,24 @@
+# Free Render Blueprint. Secrets are entered in the dashboard, never stored here.
+# The server sleeps when idle and uploaded files are erased when it restarts.
+services:
+  - type: web
+    name: pdf-chat
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-free.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-server-header
+    healthCheckPath: /health/ready
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - {key: PYTHON_VERSION, value: 3.12.8}
+      - {key: ENVIRONMENT, value: production}
+      - {key: EMBEDDING_PROVIDER, value: gemini}
+      - {key: MAX_UPLOAD_MB, value: "5"}
+      - {key: MAX_CHUNKS_PER_DOCUMENT, value: "100"}
+      - {key: MAX_DOCUMENTS_PER_SESSION, value: "3"}
+      - {key: MAX_STORAGE_MB, value: "100"}
+      - {key: RATE_LIMIT_CHAT_PER_MINUTE, value: "10"}
+      - {key: RATE_LIMIT_UPLOAD_PER_MINUTE, value: "3"}
+      - {key: RATE_LIMIT_GLOBAL_PER_MINUTE, value: "20"}
+      - {key: TRUSTED_PROXY_HOPS, value: "1"}

@@ -1,0 +1,14 @@
+# Paid Render Blueprint (local embeddings, saved uploads). Secrets are entered in the dashboard, never stored here.
+services:
+  - type: web
+    name: pdf-chat
+    runtime: docker
+    plan: 1c-2g            # the model needs about 1 GB; the 512 MB plans are too small
+    healthCheckPath: /health/ready
+    disk:
+      name: pdf-chat-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false

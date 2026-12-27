@@ -1,0 +1,9 @@
+# Allow-list: nothing enters the image unless named here, so .env and documents can't.
+**
+!app/**
+!frontend/**
+!requirements-prod.txt
+!start.sh
+**/__pycache__
+**/.env*
+**/*.pdf

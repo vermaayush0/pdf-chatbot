@@ -1,0 +1,21 @@
+# Runtime dependencies (Python 3.10+)
+
+# Web
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+python-multipart>=0.0.9,<1.0
+pydantic-settings>=2.4,<3.0
+
+# LangChain (1.x) + vector store + embeddings + LLM
+langchain-core>=1.0,<2.0
+langchain-text-splitters>=1.0,<2.0
+langchain-community>=0.4,<0.5          # FAISS vector store wrapper
+langchain-huggingface>=1.0,<2.0
+langchain-google-genai>=4.6,<5.0       # Gemini chat model
+google-genai>=1.0                      # imported directly for error handling
+sentence-transformers>=3.0,<7.0        # runs the embedding model (installs PyTorch)
+faiss-cpu>=1.8,<2.0
+numpy>=1.26,<3.0
+
+# PDF
+pypdf[crypto]>=5.0,<8.0                # crypto: AES-encrypted PDFs

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>PDF Chat</title>
+  <meta name="description" content="Ask questions about your PDF documents and get answers with page references.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Documents">
+      <div class="sidebar-head">
+        <span class="brand">PDF Chat</span>
+        <button type="button" class="icon-btn close-drawer" id="close-drawer" aria-label="Close documents panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+        <p class="dropzone-title">Drag and drop PDFs here</p>
+        <p class="dropzone-hint">or</p>
+        <button type="button" class="btn" id="choose-btn">Browse files</button>
+        <input type="file" id="file-input" accept="application/pdf,.pdf" multiple hidden>
+      </div>
+
+      <h2 class="section-title">Your documents <span id="doc-count"></span></h2>
+      <ul class="doc-list" id="doc-list" aria-live="polite"></ul>
+      <p class="docs-empty" id="docs-empty">Loading documents…</p>
+    </aside>
+
+    <div class="scrim" id="scrim"></div>
+
+    <main class="chat">
+      <header class="chat-header">
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Show documents" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <h1>Chat with your PDFs</h1>
+        <button type="button" class="btn clear-btn" id="clear-chat" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+          Clear chat
+        </button>
+      </header>
+
+      <div class="banner" id="banner" role="alert" hidden></div>
+
+      <div class="messages" id="messages">
+        <div class="thread" id="thread" role="log" aria-live="polite" aria-label="Conversation"></div>
+        <div class="empty" id="empty-state"></div>
+      </div>
+
+      <div class="composer-wrap">
+        <form class="composer" id="composer" autocomplete="off">
+          <button type="button" class="icon-btn" id="attach-btn" aria-label="Upload PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <label class="sr-only" for="input">Your question</label>
+          <textarea id="input" rows="1" maxlength="2000" placeholder="Connecting…" disabled></textarea>
+          <button type="submit" class="icon-btn send-btn" id="send" aria-label="Send question" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+        </form>
+        <p class="composer-note">Answers come only from your PDFs. Check the cited pages for anything important.</p>
+      </div>
+    </main>
+  </div>
+
+  <div class="drop-overlay" id="drop-overlay" hidden>Drop PDFs to upload</div>
+  <div class="toasts" id="toasts"></div>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
